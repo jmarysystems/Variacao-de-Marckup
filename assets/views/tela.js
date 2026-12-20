@@ -1,8 +1,8 @@
 // Variação de Marckup: consulta do markup por categoria,
 // subcategoria, família ou produto. Somente leitura (sem criar/editar/excluir).
-import { listar, listarTudo } from '../api.js?v=20261210a';
-import * as ui from '../ui.js?v=20261210a';
-import { MODOS, fmtPct, agregar, filtrarLinhas, opcoesCascata } from '../logica.js?v=20261210a';
+import { listar, listarTudo } from '../api.js?v=20261220a';
+import * as ui from '../ui.js?v=20261220a';
+import { MODOS, fmtPct, agregar, filtrarLinhas, opcoesCascata } from '../logica.js?v=20261220a';
 
 const esc = ui.esc;
 
@@ -12,7 +12,7 @@ const COLUNAS_VARIACAO_MARKUP =
   'markup_total,markup_menor_loja,markup_maior_loja,markup_media_loja,n_lojas';
 
 export async function render(raiz, ctx) {
-  ctx.setTitulo('Variação de Marckup');
+  ctx.setTitulo('Variação de Markup');
 
   // Estado
   let dados = [];
@@ -86,7 +86,7 @@ export async function render(raiz, ctx) {
 
       <p class="sub" style="margin-top:18px">
         Base: vendas mensais de <strong>set/2026 a nov/2026</strong>.
-        Marckup = lucro ÷ custo das vendas mensais (custo = venda − lucro).
+        Markup = lucro ÷ custo das vendas mensais (custo = venda − lucro).
         % Menor e % Maior Variação: menor e maior marckup do grupo.
         % Variação Média: média ponderada do grupo (soma do lucro ÷ soma do custo × 100).
         No modo Produto, os três % são a menor, a maior e a média do marckup do produto entre as lojas com venda.
